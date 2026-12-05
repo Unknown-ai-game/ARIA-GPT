@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#f5f2e9" />
+    <meta
+      name="description"
+      content="在《水星領航員》的新威尼斯駕駛貢多拉，遞送三封信，收藏沿岸的郵票。"
+    />
+    <title>水都郵便局｜ARIA 水星領航員</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%232c625b'/%3E%3Cpath d='M5 9h22v15H5zM5 9l11 9L27 9' fill='none' stroke='%23fffaed' stroke-width='2'/%3E%3C/svg%3E"
+    />
+    <script type="module" crossorigin src="/ARIA-GPT/assets/index-DYkdDarJ.js"></script>
+    <link rel="stylesheet" crossorigin href="/ARIA-GPT/assets/index-DhcTZfZI.css">
+  </head>
+  <body>
+    <header class="masthead">
+      <div class="bar">
+        <button class="brand" id="brand" aria-label="回到郵務大廳">
+          <span class="brand-mark" data-icon="wingmail"></span
+          ><span><b>ARIA</b><small>水星領航員</small></span>
+        </button>
+        <nav aria-label="主選單">
+          <button id="home-tab" class="tab active" aria-current="page">
+            郵務大廳</button
+          ><button id="log-tab" class="tab">航行日誌</button>
+        </nav>
+        <div class="bar-tools">
+          <button
+            class="sound-toggle icon-control"
+            aria-label="開啟環境音"
+            aria-pressed="false"
+          >
+            <span data-icon="mute"></span></button
+          ><span class="rule"></span
+          ><button
+            class="icon-control guide-button"
+            title="操作指南"
+            aria-label="操作指南"
+          >
+            <span data-icon="help"></span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main id="lobby" class="desk">
+      <section class="letter" aria-labelledby="title">
+        <div class="airmail" aria-hidden="true"></div>
+        <div class="letter-copy">
+          <div class="origin">
+            <span class="short-line"></span> NEO-VENEZIA <i>✦</i> AQUA
+          </div>
+          <h1 id="title">水都郵便局</h1>
+          <p class="italian" lang="it">Acqua Postale</p>
+          <p class="intro">
+            和燈里、亞利亞社長一起划過運河，<br />把三封信送到新威尼斯的岸邊。
+          </p>
+          <button id="sail" class="primary">
+            <span data-icon="wheel"></span><span id="sail-text">開始航行</span>
+          </button>
+          <span class="format"
+            ><span data-icon="compass"></span> 3D 貢多拉航行遊戲</span
+          >
+        </div>
+        <figure class="postcard">
+          <div class="photo">
+            <img
+              src="/ARIA-GPT/assets/postcard.webp"
+              alt="燈里與亞利亞社長划著貢多拉，穿過新威尼斯的陽光與水影。"
+              fetchpriority="high"
+            />
+          </div>
+          <figcaption>
+            <span lang="it">Saluti da Neo-Venezia</span
+            ><span class="post-caption">AQUA <b>✦</b> CARTOLINA</span>
+          </figcaption>
+          <div class="cancel hero-cancel" aria-hidden="true"></div>
+        </figure>
+      </section>
+      <section class="route" aria-labelledby="route-heading">
+        <div class="section-head">
+          <div>
+            <span class="red-symbol" data-icon="route"></span>
+            <h2 id="route-heading">今日郵路</h2>
+            <span class="section-en" lang="it">Itinerario</span>
+          </div>
+          <span class="trip-count"
+            ><span data-icon="mail"></span
+            ><span id="count">0 / 3 封已送達</span></span
+          >
+        </div>
+        <div id="stations" class="stations"></div>
+      </section>
+      <footer>
+        <span
+          ><i class="mini-waves">≈</i> ARIA COMPANY <b>·</b> NEO-VENEZIA</span
+        ><span>水星領航員同人遊戲</span>
+      </footer>
+    </main>
+    <section id="game" class="game" hidden aria-label="新威尼斯 3D 航行">
+      <div id="viewport"></div>
+      <div id="game-hud">
+        <div class="objective">
+          <div class="hud-line">
+            <span data-icon="mail"></span><span id="mail-counter"></span>
+          </div>
+          <strong id="destination"></strong>
+        </div>
+        <div class="game-tools">
+          <button
+            class="sound-toggle game-button"
+            aria-label="開啟環境音"
+            aria-pressed="false"
+          >
+            <span data-icon="mute"></span></button
+          ><button id="pause" class="game-button" aria-label="暫停航行">
+            <span data-icon="pause"></span>
+          </button>
+        </div>
+        <div id="waypoint" aria-hidden="true">
+          <span data-icon="mail"></span><b id="marker-distance"></b>
+        </div>
+        <div class="map-box">
+          <div>
+            <span data-icon="compass"></span><b>郵路圖</b><small>N ↑</small>
+          </div>
+          <canvas
+            id="map"
+            width="230"
+            height="150"
+            aria-label="顯示船隻與三個投遞位置的航線圖"
+          ></canvas>
+        </div>
+        <div class="game-keys">
+          <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 操舵 <i></i
+          ><kbd>空白</kbd> 投遞
+        </div>
+        <div class="touch-pad" aria-label="操舵方向">
+          <button data-move="up" aria-label="前進">▲</button
+          ><button data-move="left" aria-label="向左">◀</button
+          ><button data-move="down" aria-label="後退">▼</button
+          ><button data-move="right" aria-label="向右">▶</button>
+        </div>
+        <button id="deliver" class="primary deliver" hidden>
+          <span data-icon="mail"></span>靠站投遞
+        </button>
+      </div>
+    </section>
+    <dialog id="dialog"><div id="dialog-body"></div></dialog>
+    <div id="announce" class="sr" aria-live="polite"></div>
+  </body>
+</html>
