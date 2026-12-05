@@ -1,4 +1,4 @@
-import{s as Fi}from"./index-DYkdDarJ.js";/**
+import{s as Fi}from"./index-C81xp5zo.js";/**
  * @license
  * Copyright 2010-2025 Three.js Authors
  * SPDX-License-Identifier: MIT
